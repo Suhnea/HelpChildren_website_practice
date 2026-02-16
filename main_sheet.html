@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Я помогаю детям | Волонтёрский проект</title>
+    <style>
+        /* Сброс отступов и базовые настройки */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+            background-color: #f8f9fa;
+            line-height: 1.5;
+            color: #333;
+        }
+
+        /* Контейнер для центрирования */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Шапка сайта */
+        .header {
+            background-color: #055254;
+            color: white;
+            padding: 30px 0;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        .logo p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Навигация */
+        .nav {
+            background-color: white;
+            border-radius: 50px;
+            padding: 10px;
+            margin: 20px 0 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-list {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            list-style: none;
+            gap: 10px;
+        }
+
+        .nav-list a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 8px 20px;
+            border-radius: 40px;
+            transition: all 0.3s;
+        }
+
+        .nav-list a:hover {
+            background-color: #5FA09D;
+            color: white;
+        }
+
+        /* Главный блок (Hero) */
+        .hero {
+            background: linear-gradient(135deg, #e8f3f2 0%, #d4e8e7 100%);
+            border-radius: 40px;
+            padding: 50px 40px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .hero-text h2 {
+            color: #055254;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+        }
+
+        /* Круглая форма вместо фигурной */
+        .hero-image {
+            background-color: #5FA09D;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%; /* Круглая форма */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 20px auto;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Кнопка */
+        .button {
+            background-color: #055254;
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .button:hover {
+            background-color: #5FA09D;
+        }
+
+        /* Сетка карточек */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 35px;
+            padding: 30px;
+            border: 1px solid rgba(95, 160, 157, 0.2);
+        }
+
+        .card h3 {
+            color: #055254;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            border-left: 6px solid #5FA09D;
+            padding-left: 15px;
+        }
+
+        .card ul {
+            list-style: none;
+        }
+
+        .card li {
+            padding: 8px 0 8px 25px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="%235FA09D"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>') left center no-repeat;
+            background-size: 18px;
+        }
+
+        /* Блок контактов */
+        .contacts {
+            background-color: white;
+            border-radius: 40px;
+            padding: 40px;
+            margin: 30px 0;
+        }
+
+        .contacts h3 {
+            color: #055254;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .contacts-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .contacts-details p {
+            margin: 15px 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contacts-details span {
+            background-color: #5FA09D;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+        }
+
+        .social {
+            background-color: #5FA09D;
+            border-radius: 35px;
+            padding: 20px;
+            color: white;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        /* Разделитель */
+        .divider {
+            border: none;
+            height: 2px;
+            background: linear-gradient(to right, #5FA09D, #055254, #5FA09D);
+            border-radius: 5px;
+            margin: 30px 0;
+        }
+
+        /* Подвал */
+        .footer {
+            background-color: #055254;
+            color: white;
+            padding: 30px 0;
+            margin-top: 60px;
+            border-top-left-radius: 50px;
+            border-top-right-radius: 50px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка сайта (без цветовой плашки) -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">
+                <h1>❤️ Я помогаю детям</h1>
+                <p>Волонтёрский проект помощи детям</p>
+            </div>
+            <!-- Плашка удалена -->
+        </div>
+    </header>
+
+    <!-- Навигация -->
+    <div class="container">
+        <nav class="nav">
+            <ul class="nav-list">
+                <li><a href="#main">Главная</a></li>
+                <li><a href="#about">О проекте</a></li>
+                <li><a href="#help">Как помочь</a></li>
+                <li><a href="#volunteer">Волонтёрство</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Основной контент -->
+    <main class="container">
+
+        <!-- Блок "Главная" с круглой формой -->
+        <section id="main" class="hero">
+            <div class="hero-text">
+                <h2>Добро пожаловать!</h2>
+                <p>Мы помогаем детям, оказавшимся в трудной жизненной ситуации. Присоединяйтесь к нашей миссии.</p>
+                <a href="#help"><button class="button">Как помочь</button></a>
+            </div>
+            <div class="hero-image">
+                ДЕТИ
+            </div>
+        </section>
+
+        <!-- Сетка из трёх блоков -->
+        <div class="grid">
+
+            <!-- Блок "О проекте" -->
+            <section id="about" class="card">
+                <h3>О проекте</h3>
+                <p>Наша миссия — поддержка детей, которые особенно нуждаются в заботе. Мы работаем с детскими домами, приютами и малообеспеченными семьями.</p>
+                <p style="margin-top: 15px;">Более 10 лет мы создаём для детей безопасную среду и радостные моменты.</p>
+            </section>
+
+            <!-- Блок "Как помочь" -->
+            <section id="help" class="card">
+                <h3>Как помочь</h3>
+                <ul>
+                    <li><strong>Финансовая поддержка</strong> — пожертвования</li>
+                    <li><strong>Материальная помощь</strong> — вещи, игрушки</li>
+                    <li><strong>Волонтёрская помощь</strong> — ваше время</li>
+                </ul>
+            </section>
+
+            <!-- Блок "Волонтёрство" -->
+            <section id="volunteer" class="card">
+                <h3>Волонтёрство</h3>
+                <p>Станьте частью нашей команды! Мы ищем активных людей для проведения мастер-классов и организации праздников.</p>
+            </section>
+        </div>
+
+        <!-- Блок контактов -->
+        <section id="contacts" class="contacts">
+            <h3>Контакты</h3>
+            <div class="contacts-info">
+                <div class="contacts-details">
+                    <p><span>📞</span> +7 (999) 123-45-67</p>
+                    <p><span>✉️</span> info@helpchildren.ru</p>
+                    <p><span>📍</span> г. Москва, ул. Добрая, д. 10</p>
+                    <p><span>⏰</span> Пн-Пт: 10:00 - 19:00</p>
+                </div>
+                <div class="social">
+                    <p style="font-weight: bold;">Мы в соцсетях:</p>
+                    <p>Telegram | VK | WhatsApp</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 Я помогаю детям. Все права защищены.</p>
+            <p style="opacity: 0.8;">Дизайн с заботой о детях</p>
+        </div>
+    </footer>
+
+</body>
+</html>
